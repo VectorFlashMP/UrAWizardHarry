@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Wizard Search</title>
+    <style>
+	body{
+	    background-image: url('{{ backgroud_url }}');
+	    background-size: cover;
+	    background-position: center;
+	    font-family: Arial;
+ 	    padding: 40px
+	}
+	ul li{ 
+	    padding: 10px;
+	    margin-bottom: 5px;
+	    border-radius: 4px;
+	}
+    </style>
+ 
+</head>
+<body>
+    <h1>Search Wizards</h1>
+    <form method="get">
+        First name: <input type="text" name="first_name" value="{{ request.GET.first_name }}">
+        Last name: <input type="text" name="last_name" value="{{ request.GET.last_name }}">
+	House name: <input type="text" name="house_name" value="{{ request.GET.house_name}}">
+        <button type="submit">Search</button>
+    </form>
+
+    {% if wizards %}
+        <h2>Results:</h2>
+        <ul>
+            {% for wizard in wizards %}
+                <li>{{ wizard.first_name }} {{ wizard.last_name }} - {{ wizard.house }}</li>
+            {% endfor %}
+        </ul>
+    {% elif request.GET %}
+        <p>No wizards found.</p>
+    {% endif %}
+</body>
+</html>

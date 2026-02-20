@@ -1,0 +1,21 @@
+<h1>Class Roster</h1>
+
+<form method="get">
+    Course Title: <input type="text" name="course">
+    <button type="submit">Search</button>
+</form>
+<!-- 
+{{ }} output a variable
+{% %} for logic control
+-->
+{% if students %}
+    <h2>Students in {{ course_title }}</h2>
+    <ul>
+        {% for student in students %}
+            <li>{{ student.first_name }} {{ student.last_name }}</li>
+        {% endfor %}
+    </ul>
+{% elif course_title %}
+    <p>No students found for this course.</p>
+{% endif %}
+

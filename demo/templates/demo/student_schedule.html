@@ -1,0 +1,18 @@
+<h1>Student Schedule</h1>
+
+<form method="get">
+    First Name: <input type="text" name="first_name">
+    Last Name: <input type="text" name="last_name">
+    <button type="submit">Search</button>
+</form>
+
+{% if wizard %}
+    <h2>{{ wizard.first_name }} {{ wizard.last_name }}'s Courses</h2>
+    <ul>
+        {% for course in courses %}
+            <li>{{ course }}</li>
+        {% endfor %}
+    </ul>
+{% elif wizard is not none %}
+    <p>No enrollment found for this student.</p>
+{% endif %}
